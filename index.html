@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netzwerk A1 - Almanca Çalışma Kılavuzu | Mehmet Matyar</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary: #e63946;
+            --secondary: #457b9d;
+            --accent: #f4a261;
+            --dark: #1d3557;
+            --light: #f1faee;
+            --success: #2a9d8f;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 20px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .progress-fill {
+            background: var(--accent);
+            height: 100%;
+            width: 25%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            background: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+        
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .card:hover {
+            transform: translateX(10px);
+        }
+        
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 {
+            color: var(--secondary);
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+        
+        .grammar-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .grammar-box::before {
+            content: '💡';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 50%;
+            font-size: 1.2em;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .vocab-item {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d1e8f0 100%);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .vocab-item:hover {
+            border-color: var(--secondary);
+            transform: scale(1.02);
+        }
+        
+        .vocab-de {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.1em;
+        }
+        
+        .vocab-tr {
+            color: var(--secondary);
+            font-style: italic;
+        }
+        
+        .dialogue {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        .dialogue-line {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .speaker {
+            font-weight: 700;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .exercise {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e0f0ff 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .exercise h4 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .fill-blank {
+            display: inline-block;
+            min-width: 80px;
+            border-bottom: 2px solid var(--primary);
+            margin: 0 5px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .conjugation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .conjugation-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .conjugation-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .conjugation-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 88%;
+            padding: 0 4px;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .tip-icon {
+            font-size: 2em;
+            flex-shrink: 0;
+        }
+        
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-question {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .quiz-option {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--secondary);
+            background: #e8f4f8;
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: #d4edda;
+        }
+        
+        .quiz-option.wrong {
+            border-color: var(--primary);
+            background: #f8d7da;
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .number-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+        
+        .number-item:hover {
+            transform: rotate(5deg) scale(1.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--dark);
+            opacity: 0.7;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8em; }
+            .nav-tabs { flex-direction: column; align-items: center; }
+            .tab-btn { width: 100%; max-width: 300px; }
+            .card { padding: 20px; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .pronunciation {
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🇩🇪 Netzwerk Neu A1</h1>
+            <p class="subtitle">Kişiye Özel Almanca Çalışma Kılavuzu</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Hazırlayan: Mehmet Matyar | Öğretmen: Şeyma  Abatay</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.9em;">İlerleme: <span id="progressText">25%</span></p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showSection('tanisma')">👋 Tanışma</button>
+            <button class="tab-btn" onclick="showSection('sorular')">❓ Soru Kelimeleri</button>
+            <button class="tab-btn" onclick="showSection('fiiller')">📝 Fiiller</button>
+            <button class="tab-btn" onclick="showSection('ulkeler')">🌍 Ülkeler & Diller</button>
+            <button class="tab-btn" onclick="showSection('sayilar')">🔢 Sayılar</button>
+            <button class="tab-btn" onclick="showSection('test')">✅ Bilgi Testi</button>
+        </nav>
+
+        <!-- Bölüm 1: Tanışma -->
+        <section id="tanisma" class="content-section active">
+            <div class="card">
+                <h2>👋 Selamlaşma ve Tanışma</h2>
+                
+                <div class="grammar-box">
+                    <strong>Temel Kural:</strong> Almanca'da "Sie" (siz) resmi, "du" (sen) samimi kullanımdır. Yeni tanıştığınız kişilerle "Sie" kullanın.
+                </div>
+
+                <h3>Temel İfadeler</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-item">
+                        <span class="vocab-de">Guten Tag!</span>
+                        <span class="vocab-tr">İyi günler!</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Hallo!</span>
+                        <span class="vocab-tr">Merhaba!</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Guten Morgen!</span>
+                        <span class="vocab-tr">Günaydın!</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Guten Abend!</span>
+                        <span class="vocab-tr">İyi akşamlar!</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Gute Nacht!</span>
+                        <span class="vocab-tr">İyi geceler!</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Auf Wiedersehen!</span>
+                        <span class="vocab-tr">Güle güle!</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Tschüs!</span>
+                        <span class="vocab-tr">Hoşça kal!</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Ciao!</span>
+                        <span class="vocab-tr">Ciao (İtalyanca kökenli)</span>
+                    </div>
+                </div>
+
+                <h3>Bis bald! vs Auf Wiedersehen!</h3>
+                <div class="tip-box">
+                    <span class="tip-icon">💡</span>
+                    <div>
+                        <strong>Bis bald!</strong> = Yakında görüşürüz (kısa süreli)<br>
+                        <strong>Auf Wiedersehen!</strong> = Resmi vedalaşma<br>
+                        <strong>Tschüs!</strong> = Günlük kullanım (samimi)
+                    </div>
+                </div>
+
+                <h3>Kendini Tanıtma</h3>
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        <span class="highlight">Wie heißt du?</span> (Senin adın ne?)
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">B:</span> 
+                        <span class="highlight">Ich heiße</span> Mehmet. (Benim adım Mehmet.)
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        <span class="highlight">Wer bist du?</span> (Sen kimsin?)
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">B:</span> 
+                        <span class="highlight">Ich bin</span> Mehmet. (Ben Mehmet'im.)
+                    </div>
+                </div>
+
+                <div class="dialogue" style="border-left-color: var(--secondary);">
+                    <div style="color: var(--secondary); font-weight: 700; margin-bottom: 10px;">Resmi kullanım (Sie):</div>
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        Wie <span class="fill-blank">heißen</span> Sie? (Sizin adınız ne?)
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">B:</span> 
+                        Ich <span class="fill-blank">heiße</span> / Mein Name <span class="fill-blank">ist</span> Matyar.
+                    </div>
+                </div>
+
+                <h3>Hal Hatır Sorma</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-item">
+                        <span class="vocab-de">Wie geht's?</span>
+                        <span class="vocab-tr">Nasılsın?</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Wie geht es dir?</span>
+                        <span class="vocab-tr">Nasılsın? (sana)</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Wie geht es Ihnen?</span>
+                        <span class="vocab-tr">Nasılsınız? (resmi)</span>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <h4>📝 Cevaplar:</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                        <div style="background: white; padding: 10px; border-radius: 8px;">Gut, danke. (İyiyim, teşekkürler.)</div>
+                        <div style="background: white; padding: 10px; border-radius: 8px;">Sehr gut! (Çok iyiyim!)</div>
+                        <div style="background: white; padding: 10px; border-radius: 8px;">Ganz gut. (Fena değil.)</div>
+                        <div style="background: white; padding: 10px; border-radius: 8px;">Auch gut. (Ben de iyiyim.)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 2: Soru Kelimeleri -->
+        <section id="sorular" class="content-section">
+            <div class="card">
+                <h2>❓ Soru Kelimeleri (Fragewörter)</h2>
+                
+                <div class="grammar-box">
+                    <strong>W-Fragen:</strong> Almanca'da sorular genellikle "W" ile başlar. Türkçe'deki "ne, nerede, kim" gibi.
+                </div>
+
+                <table class="conjugation-table">
+                    <thead>
+                        <tr>
+                            <th>Almanca</th>
+                            <th>Türkçe</th>
+                            <th>Kullanım</th>
+                            <th>Örnek</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Wer?</strong></td>
+                            <td>Kim?</td>
+                            <td>Kişi sorma</td>
+                            <td>Wer bist du? (Sen kimsin?)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wie?</strong></td>
+                            <td>Nasıl?</td>
+                            <td>Hal hatır/isim</td>
+                            <td>Wie heißt du? (Adın ne?)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wo?</strong></td>
+                            <td>Nerede?</td>
+                            <td>Yer (içinde)</td>
+                            <td>Wo wohnst du? (Nerede yaşıyorsun?)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Woher?</strong></td>
+                            <td>Nereden?</td>
+                            <td>Köken</td>
+                            <td>Woher kommst du? (Nerelisin?)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Was?</strong></td>
+                            <td>Ne?</td>
+                            <td>Şey/obje</td>
+                            <td>Was ist das? (Bu ne?)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Welche?</strong></td>
+                            <td>Hangi?</td>
+                            <td>Seçim</td>
+                            <td>Welche Sprache? (Hangi dil?)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tip-box">
+                    <span class="tip-icon">🎯</span>
+                    <div>
+                        <strong>Önemli Fark:</strong><br>
+                        <span style="color: var(--primary);">Wo?</span> = in (içinde) → -de, -da<br>
+                        <span style="color: var(--primary);">Woher?</span> = aus (den/dan) → -den, -dan
+                    </div>
+                </div>
+
+                <h3>Örnek Diyaloglar</h3>
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        <strong>Woher</strong> kommen Sie? (Nerelisiniz?)
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">B:</span> 
+                        Ich komme <strong>aus</strong> der Türkei, <strong>aus</strong> Şanlıurfa. (Türkiye'den, Şanlıurfa'dan geliyorum.)
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        <strong>Wo</strong> wohnen Sie? (Nerede yaşıyorsunuz?)
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">B:</span> 
+                        Ich wohne <strong>in</strong> Deutschland. (Almanya'da yaşıyorum.)
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <h4>📝 Egzersiz: Boşlukları doldurun</h4>
+                    <p>1. <span class="fill-blank">Wie</span> heißt du? - Ich heiße Jan.</p>
+                    <p>2. <span class="fill-blank">Woher</span> kommst du? - Aus Frankfurt.</p>
+                    <p>3. <span class="fill-blank">Wo</span> wohnt Anna? - Sie wohnt in München.</p>
+                    <p>4. <span class="fill-blank">Wer</span> bist du? - Ich bin Fabio.</p>
+                    <p>5. <span class="fill-blank">Wie</span> ist Ihr Name? - Ich heiße Jens Körner.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 3: Fiiller -->
+        <section id="fiiller" class="content-section">
+            <div class="card">
+                <h2>📝 Temel Fiiller ve Çekimleri</h2>
+                
+                <h3>sein (olmak) - En Önemli Fiil</h3>
+                <table class="conjugation-table">
+                    <thead>
+                        <tr>
+                            <th>Kişi</th>
+                            <th>Çekim</th>
+                            <th>Türkçe</th>
+                            <th>Örnek Cümle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ich (ben)</td>
+                            <td><strong>bin</strong></td>
+                            <td>benim</td>
+                            <td>Ich <strong>bin</strong> Mehmet.</td>
+                        </tr>
+                        <tr>
+                            <td>du (sen)</td>
+                            <td><strong>bist</strong></td>
+                            <td>senin</td>
+                            <td>Du <strong>bist</strong> sehr nett.</td>
+                        </tr>
+                        <tr>
+                            <td>er/sie/es (o)</td>
+                            <td><strong>ist</strong></td>
+                            <td>o</td>
+                            <td>Er <strong>ist</strong> Lehrer.</td>
+                        </tr>
+                        <tr>
+                            <td>Sie (siz)</td>
+                            <td><strong>sind</strong></td>
+                            <td>sizsiniz</td>
+                            <td>Wer <strong>sind</strong> Sie?</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>heißen (adı olmak/isim)</h3>
+                <table class="conjugation-table">
+                    <thead>
+                        <tr>
+                            <th>Kişi</th>
+                            <th>Çekim</th>
+                            <th>Örnek</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ich</td>
+                            <td><strong>heiße</strong></td>
+                            <td>Ich heiße Mehmet Matyar.</td>
+                        </tr>
+                        <tr>
+                            <td>du</td>
+                            <td><strong>heißt</strong></td>
+                            <td>Wie heißt du?</td>
+                        </tr>
+                        <tr>
+                            <td>er/sie</td>
+                            <td><strong>heißt</strong></td>
+                            <td>Sie heißt Julia.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>wohnen (yaşamak/ikamet etmek)</h3>
+                <table class="conjugation-table">
+                    <thead>
+                        <tr>
+                            <th>Kişi</th>
+                            <th>Çekim</th>
+                            <th>Örnek</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ich</td>
+                            <td><strong>wohne</strong></td>
+                            <td>Ich wohne in Köln.</td>
+                        </tr>
+                        <tr>
+                            <td>du</td>
+                            <td><strong>wohnst</strong></td>
+                            <td>Wo wohnst du?</td>
+                        </tr>
+                        <tr>
+                            <td>er/sie</td>
+                            <td><strong>wohnt</strong></td>
+                            <td>Sie wohnt in Zürich.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>kommen (gelmek)</h3>
+                <div class="grammar-box">
+                    <strong>Woher kommen Sie?</strong> sorusuna cevap verirken "aus" edatı kullanılır.<br>
+                    <em>Ich komme aus der Türkei. (Türkiye'den geliyorum.)</em>
+                </div>
+
+                <h3>sprechen (konuşmak)</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-item">
+                        <span class="vocab-de">Ich spreche Türkisch.</span>
+                        <span class="vocab-tr">Türkçe konuşuyorum.</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Ich spreche ein bisschen Deutsch.</span>
+                        <span class="vocab-tr">Biraz Almanca konuşuyorum.</span>
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <h4>📝 Fiil Çekimi Tablosu - Doldurulacak</h4>
+                    <table class="conjugation-table" style="margin-top: 15px;">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>heißen</th>
+                                <th>wohnen</th>
+                                <th>kommen</th>
+                                <th>sein</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ich</td>
+                                <td>heiße</td>
+                                <td>wohne</td>
+                                <td>komme</td>
+                                <td>bin</td>
+                            </tr>
+                            <tr>
+                                <td>du</td>
+                                <td>heißt</td>
+                                <td>wohnst</td>
+                                <td>kommst</td>
+                                <td>bist</td>
+                            </tr>
+                            <tr>
+                                <td>er/sie/es</td>
+                                <td>heißt</td>
+                                <td>wohnt</td>
+                                <td>kommt</td>
+                                <td>ist</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 4: Ülkeler ve Diller -->
+        <section id="ulkeler" class="content-section">
+            <div class="card">
+                <h2>🌍 Ülkeler ve Diller (Länder und Sprachen)</h2>
+                
+                <div class="grammar-box">
+                    <strong>Ülke belirtirken:</strong><br>
+                    - Erkek ülke isimleri: <em>der Iran, der Irak</em><br>
+                    - Dişil ülke isimleri: <em>die Türkei, die Schweiz</em><br>
+                    - Nötr ülke isimleri: <em>das Deutschland (nadiren)</em>
+                </div>
+
+                <h3>Ülkeler (Die Länder)</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-item">
+                        <span class="vocab-de">Deutschland</span>
+                        <span class="vocab-tr">Almanya</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">die Türkei</span>
+                        <span class="vocab-tr">Türkiye</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">die Schweiz</span>
+                        <span class="vocab-tr">İsviçre</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Österreich</span>
+                        <span class="vocab-tr">Avusturya</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Spanien</span>
+                        <span class="vocab-tr">İspanya</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Italien</span>
+                        <span class="vocab-tr">İtalya</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Frankreich</span>
+                        <span class="vocab-tr">Fransa</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">England / Großbritannien</span>
+                        <span class="vocab-tr">İngiltere / Büyük Britanya</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">die USA / Amerika</span>
+                        <span class="vocab-tr">ABD / Amerika</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Japan</span>
+                        <span class="vocab-tr">Japonya</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">China</span>
+                        <span class="vocab-tr">Çin</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Brasilien</span>
+                        <span class="vocab-tr">Brezilya</span>
+                    </div>
+                </div>
+
+                <h3>Diller (Die Sprachen)</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-item">
+                        <span class="vocab-de">Deutsch</span>
+                        <span class="vocab-tr">Almanca</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Türkisch</span>
+                        <span class="vocab-tr">Türkçe</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Englisch</span>
+                        <span class="vocab-tr">İngilizce</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Französisch</span>
+                        <span class="vocab-tr">Fransızca</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Spanisch</span>
+                        <span class="vocab-tr">İspanyolca</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Italienisch</span>
+                        <span class="vocab-tr">İtalyanca</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Portugiesisch</span>
+                        <span class="vocab-tr">Portekizce</span>
+                    </div>
+                    <div class="vocab-item">
+                        <span class="vocab-de">Japanisch</span>
+                        <span class="vocab-tr">Japonca</span>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <span class="tip-icon">🗣️</span>
+                    <div>
+                        <strong>Dil bildirirken:</strong><br>
+                        "Ich spreche <strong>Deutsch</strong>." (Almanca konuşuyorum.)<br>
+                        "Ich lerne <strong>Deutsch</strong>." (Almanca öğreniyorum.)<br>
+                        <em>Dil isimleri Almanca'da büyük harfle başlar!</em>
+                    </div>
+                </div>
+
+                <h3>Örnek Diyalog</h3>
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        Ich komme aus Japan, aus Tokio. Wo wohnen Sie?
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">B:</span> 
+                        Ich wohne in Köln, aber ich komme aus Brasilien.
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        Welche Sprachen sprechen Sie?
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">B:</span> 
+                        Ich spreche Portugiesisch, Deutsch und Englisch. Und Sie?
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        Ich spreche Japanisch und Deutsch und ich lerne Englisch.
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <h4>📝 Cümle Kurma</h4>
+                    <p>Benim için: <strong>Ich komme aus der Türkei, aus Şanlıurfa. Ich wohne in [şehir]. Ich spreche Türkisch, Kurdisch und ein bisschen Deutsch.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 5: Sayılar -->
+        <section id="sayilar" class="content-section">
+            <div class="card">
+                <h2>🔢 Sayılar (Die Zahlen) 0-20</h2>
+                
+                <div class="numbers-grid">
+                    <div class="number-item">0<br>null</div>
+                    <div class="number-item">1<br>eins</div>
+                    <div class="number-item">2<br>zwei</div>
+                    <div class="number-item">3<br>drei</div>
+                    <div class="number-item">4<br>vier</div>
+                    <div class="number-item">5<br>fünf</div>
+                    <div class="number-item">6<br>sechs</div>
+                    <div class="number-item">7<br>sieben</div>
+                    <div class="number-item">8<br>acht</div>
+                    <div class="number-item">9<br>neun</div>
+                    <div class="number-item">10<br>zehn</div>
+                    <div class="number-item">11<br>elf</div>
+                    <div class="number-item">12<br>zwölf</div>
+                    <div class="number-item">13<br>dreizehn</div>
+                    <div class="number-item">14<br>vierzehn</div>
+                    <div class="number-item">15<br>fünfzehn</div>
+                    <div class="number-item">16<br>sechzehn</div>
+                    <div class="number-item">17<br>siebzehn</div>
+                    <div class="number-item">18<br>achtzehn</div>
+                    <div class="number-item">19<br>neunzehn</div>
+                    <div class="number-item">20<br>zwanzig</div>
+                </div>
+
+                <div class="grammar-box">
+                    <strong>13-19 arası sayılar:</strong> Birler basamağı + "zehn" (on)<br>
+                    <em>drei + zehn = dreizehn (13)</em><br>
+                    <strong>20:</strong> "zwanzig" (yirmi)
+                </div>
+
+                <h3>Telefon Numarası Sorma</h3>
+                <div class="dialogue">
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        Wie ist deine Telefonnummer?
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">B:</span> 
+                        Meine Nummer ist 0176-5388971.
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">A:</span> 
+                        Kannst du das bitte buchstabieren? (Heceleyebilir misin lütfen?)
+                    </div>
+                    <div class="dialogue-line">
+                        <span class="speaker">B:</span> 
+                        S-C-H-W-E-I-Z (örnek)
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <span class="tip-icon">📞</span>
+                    <div>
+                        <strong>Almanca'da rakamlar:</strong><br>
+                        0 = null, 1 = eins, 2 = zwei, 3 = drei...<br>
+                        Telefonda rakamları tek tek söyleriz.<br>
+                        Örnek: 0543 250 63 19 → null fünf drei - zwei fünf null - sechs drei - eins neun
+                    </div>
+                </div>
+
+                <div class="exercise">
+                    <h4>📝 Egzersiz: Sayıları yazın</h4>
+                    <p>2-4-6-8 → <span class="fill-blank">zwei - vier - sechs - acht</span></p>
+                    <p>7-5-10-8-13 → <span class="fill-blank">sieben - fünf - zehn - acht - dreizehn</span></p>
+                    <p>2-1-3-6-10-3 → <span class="fill-blank">zwei - eins - drei - sechs - zehn - drei</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bölüm 6: Test -->
+        <section id="test" class="content-section">
+            <div class="quiz-container">
+                <h2>✅ Bilgi Testi</h2>
+                <p style="margin-bottom: 20px; color: #666;">Bu bölümde öğrendiklerini test edebilirsin. Her soru 10 puan değerinde!</p>
+                
+                <div id="quizContent">
+                    <div class="quiz-question" id="questionText"></div>
+                    <div class="quiz-options" id="optionsContainer"></div>
+                    <button class="btn" onclick="nextQuestion()" id="nextBtn" style="display: none;">Sonraki Soru</button>
+                </div>
+                
+                <div id="quizResult" style="display: none; text-align: center; padding: 40px;">
+                    <div style="font-size: 4em; margin-bottom: 20px;">🎉</div>
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">Test Tamamlandı!</h3>
+                    <p style="font-size: 1.3em; margin-bottom: 20px;">Puanın: <strong id="finalScore">0</strong> / 100</p>
+                    <p id="feedbackText"></p>
+                    <button class="btn" onclick="restartQuiz()">Tekrar Dene</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Netzwerk Neu A1 Çalışma Kılavuzu</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Hazırlayan: Mehmet Matyar | Öğretmen: Şeyma  Abatay</p>
+            <p style="margin-top: 5px; font-size: 0.8em;">Şanlıurfa/Suruç</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sekme değiştirme
+        function showSection(sectionId) {
+            // Tüm sekmeleri gizle
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Tüm butonları pasif yap
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Seçili sekmeyi göster
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Tıklanan butonu aktif yap
+            event.target.classList.add('active');
+            
+            // İlerleme çubuğunu güncelle
+            updateProgress(sectionId);
+        }
+
+        function updateProgress(section) {
+            const progressMap = {
+                'tanisma': 25,
+                'sorular': 50,
+                'fiiller': 75,
+                'ulkeler': 85,
+                'sayilar': 95,
+                'test': 100
+            };
+            
+            const progress = progressMap[section] || 25;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = progress + '%';
+        }
+
+        // Quiz soruları
+        const questions = [
+            {
+                question: "1. 'Wie heißt du?' sorusunun anlamı nedir?",
+                options: ["Nasılsın?", "Adın ne?", "Nerelisin?", "Kaç yaşındasın?"],
+                correct: 1
+            },
+            {
+                question: "2. 'Ich ___ Mehmet.' cümlesinde boşluğa ne gelir?",
+                options: ["heiße", "heißt", "heißen", "bin"],
+                correct: 3
+            },
+            {
+                question: "3. 'Woher kommst du?' sorusuna doğru cevap hangisidir?",
+                options: ["Ich wohne in Berlin.", "Ich komme aus der Türkei.", "Ich heiße Ahmet.", "Ich bin gut."],
+                correct: 1
+            },
+            {
+                question: "4. 'Sie' hangi anlama gelir?",
+                options: ["Sen", "O (kadın)", "Siz (resmi)", "Onlar"],
+                correct: 2
+            },
+            {
+                question: "5. Almanca'da '15' nasıl söylenir?",
+                options: ["fünfzehn", "fünfzig", "dreizehn", "sechzehn"],
+                correct: 0
+            },
+            {
+                question: "6. 'Wir sprechen ___.' (Türkçe konuşuyoruz)",
+                options: ["Türkei", "Türkisch", "Türkiye", "Türk"],
+                correct: 1
+            },
+            {
+                question: "7. 'Guten Tag!' ne zaman kullanılır?",
+                options: ["Sabah", "Akşam", "Gün içinde", "Gece"],
+                correct: 2
+            },
+            {
+                question: "8. 'Er ___ aus Deutschland.' cümlesinde boşluğa ne gelir?",
+                options: ["komme", "kommst", "kommt", "kommen"],
+                correct: 2
+            },
+            {
+                question: "9. 'Wie geht's?' sorusuna olumlu cevap:",
+                options: ["Gut, danke.", "Tschüs!", "Entschuldigung.", "Bitte."],
+                correct: 0
+            },
+            {
+                question: "10. 'du' için 'sein' fiili nasıl çekilir?",
+                options: ["bin", "bist", "ist", "sind"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionText').textContent = q.question;
+            
+            const optionsHtml = q.options.map((opt, idx) => 
+                `<div class="quiz-option" onclick="checkAnswer(${idx})">${opt}</div>`
+            ).join('');
+            
+            document.getElementById('optionsContainer').innerHTML = optionsHtml;
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function checkAnswer(selected) {
+            const options = document.querySelectorAll('.quiz-option');
+            const correct = questions[currentQuestion].correct;
+            
+            options.forEach((opt, idx) => {
+                opt.style.pointerEvents = 'none';
+                if (idx === correct) {
+                    opt.classList.add('correct');
+                } else if (idx === selected && idx !== correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+            
+            if (selected === correct) score += 10;
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'block';
+            document.getElementById('finalScore').textContent = score;
+            
+            let feedback = '';
+            if (score >= 90) feedback = 'Mükemmel! 🌟 Almanca\'ya çok hakimsin!';
+            else if (score >= 70) feedback = 'Çok iyi! 👍 Biraz daha pratik yapmalısın.';
+            else if (score >= 50) feedback = 'Fena değil! 📚 Tekrar etmen gereken konular var.';
+            else feedback = 'Daha çok çalışmalısın! 💪 Tekrar dene!';
+            
+            document.getElementById('feedbackText').textContent = feedback;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('quizResult').style.display = 'none';
+            loadQuestion();
+        }
+
+        // Sayfa yüklendiğinde ilk soruyu yükle
+        window.onload = function() {
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
